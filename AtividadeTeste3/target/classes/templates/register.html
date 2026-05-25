@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Registro de Novo Usuário</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            border: 1px solid #ccc;
+            padding: 20px;
+            border-radius: 5px;
+        }
+        h2 {
+            color: #333;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .error {
+            color: #d32f2f;
+            margin: 10px 0;
+            padding: 10px;
+            background-color: #ffebee;
+            border-radius: 4px;
+        }
+        .success {
+            color: #388e3c;
+            margin: 10px 0;
+            padding: 10px;
+            background-color: #e8f5e9;
+            border-radius: 4px;
+        }
+        .info {
+            color: #666;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+        a {
+            color: #1976d2;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Criar Novo Usuário</h2>
+
+    <div th:if="${erro}" class="error" th:text="${erro}"></div>
+    <div th:if="${mensagem}" class="success" th:text="${mensagem}"></div>
+
+    <form action="/registrar" method="post">
+
+        <div class="form-group">
+            <label for="nome">Nome Completo:</label>
+            <input type="text"
+                   id="nome"
+                   name="nome"
+                   placeholder="Digite seu nome"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label for="login">Login:</label>
+            <input type="text"
+                   id="login"
+                   name="login"
+                   placeholder="Digite um login"
+                   required>
+            <div class="info">Mínimo 3 caracteres, sem espaços</div>
+        </div>
+
+        <div class="form-group">
+            <label for="senha">Senha:</label>
+            <input type="password"
+                   id="senha"
+                   name="senha"
+                   placeholder="Digite sua senha"
+                   required>
+            <div class="info">Entre 10 e 12 caracteres, contendo: letra, número e caractere especial (!@#$%&*())</div>
+        </div>
+
+        <div class="form-group">
+            <label for="nivel">Nível de Acesso:</label>
+            <select id="nivel" name="nivel" required>
+                <option value="">Selecione um nível</option>
+                <option value="CLIENTE">Cliente</option>
+                <option value="GERENTE">Gerente</option>
+                <option value="ADMIN">Administrador</option>
+            </select>
+        </div>
+
+        <button type="submit">Registrar</button>
+
+    </form>
+
+    <p style="text-align: center; margin-top: 20px;">
+        Já tem conta? <a href="/">Faça login aqui</a>
+    </p>
+</div>
+
+</body>
+</html>
