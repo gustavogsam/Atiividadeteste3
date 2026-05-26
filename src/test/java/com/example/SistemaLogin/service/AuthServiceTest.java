@@ -18,44 +18,44 @@ class AuthServiceTest {
             new AuthService(repository);
 
     @Test
-    void deveRealizarLogin() {
+    void tentativaDeLogin() {
 
         Usuario usuario = new Usuario();
 
-        usuario.setLogin("admin");
-        usuario.setSenha("123");
+        usuario.setLogin("usuario");
+        usuario.setSenha("@teste12345");
 
-        Mockito.when(repository.findByLogin("admin"))
+        Mockito.when(repository.findByLogin("usuario"))
                 .thenReturn(Optional.of(usuario));
 
         boolean resultado =
-                service.login("admin", "123");
+                service.login("usuario", "@teste12345");
 
         assertTrue(resultado);
     }
 
     @Test
-    void deveBloquearUsuarioAposTresTentativas() {
+    void bloqueioportentativa() {
 
         Usuario usuario = new Usuario();
 
-        usuario.setLogin("admin");
-        usuario.setSenha("123");
+        usuario.setLogin("usuario");
+        usuario.setSenha("@teste12345");
 
-        Mockito.when(repository.findByLogin("admin"))
+        Mockito.when(repository.findByLogin("usuario"))
                 .thenReturn(Optional.of(usuario));
 
         assertThrows(RuntimeException.class, () -> {
-            service.login("admin", "erro1");
-            service.login("admin", "erro2");
-            service.login("admin", "erro3");
+            service.login("usuario", "@asd9651");
+            service.login("usuario", "4123112");
+            service.login("usuario", "784*1sfd");
         });
     }
 
      @Test
-    void deveAceitarSenhaValida() {
+    void SenhaValida() {
 
-        String senha = "Java@12345";
+        String senha = "@senha1234";
 
         boolean resultado =
                 service.validarSenha(senha);
@@ -64,7 +64,7 @@ class AuthServiceTest {
     }
 
     @Test
-    void deveRejeitarSenhaNula() {
+    void RejeicaoSenhaNula() {
 
         boolean resultado =
                 service.validarSenha(null);
@@ -73,19 +73,19 @@ class AuthServiceTest {
     }
 
     @Test
-    void deveRejeitarSenhaSemNumero() {
+    void RejeicaoSenhaSemNumero() {
 
         boolean resultado =
-                service.validarSenha("Java@Teste");
+                service.validarSenha("semnumero");
 
         assertFalse(resultado);
     }
 
     @Test
-    void deveRejeitarSenhaCurta() {
+    void RejeicaoSenhaCurta() {
 
         boolean resultado =
-                service.validarSenha("J@1");
+                service.validarSenha("senha");
 
         assertFalse(resultado);
     }
